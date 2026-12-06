@@ -49,15 +49,33 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-                com.google.android.gms.ads.MobileAds.initialize(this) {}
+                androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        val screen = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+        val content = layoutInflater.inflate(R.layout.activity_main, screen, false)
+        screen.addView(content, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(screen) { view, insets ->
+            val safeArea = insets.getInsets(
+                androidx.core.view.WindowInsetsCompat.Type.systemBars() or
+                    androidx.core.view.WindowInsetsCompat.Type.displayCutout() or
+                    androidx.core.view.WindowInsetsCompat.Type.ime()
+            )
+            view.setPadding(safeArea.left, safeArea.top, safeArea.right, safeArea.bottom)
+            insets
+        }
+        setContentView(screen)
+
+        com.google.android.gms.ads.MobileAds.initialize(this) {}
         val adView = com.google.android.gms.ads.AdView(this)
         adView.setAdSize(com.google.android.gms.ads.AdSize.BANNER)
         adView.adUnitId = "ca-app-pub-3940256099942544/6300978111"
-                addContentView(adView, android.widget.FrameLayout.LayoutParams(
-            -1, -2, android.view.Gravity.BOTTOM
-        ))
-       adView.loadAd(com.google.android.gms.ads.AdRequest.Builder().build())
+        screen.addView(adView, LinearLayout.LayoutParams(-2, -2).apply {
+            gravity = android.view.Gravity.CENTER_HORIZONTAL
+        })
+        adView.loadAd(com.google.android.gms.ads.AdRequest.Builder().build())
         prefectureSpinner = findViewById(R.id.prefecture_spinner)
         municipalitySpinner = findViewById(R.id.municipality_spinner)
         genreGroup = findViewById(R.id.genre_group)
