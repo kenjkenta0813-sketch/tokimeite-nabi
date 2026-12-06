@@ -57,7 +57,8 @@ class MainActivity : AppCompatActivity() {
                 addContentView(adView, android.widget.FrameLayout.LayoutParams(
             -1, -2, android.view.Gravity.BOTTOM
         ))
-       prefectureSpinner = findViewById(R.id.prefecture_spinner)
+       adView.loadAd(com.google.android.gms.ads.AdRequest.Builder().build())
+        prefectureSpinner = findViewById(R.id.prefecture_spinner)
         municipalitySpinner = findViewById(R.id.municipality_spinner)
         genreGroup = findViewById(R.id.genre_group)
         keywordInput = findViewById(R.id.keyword_input)
